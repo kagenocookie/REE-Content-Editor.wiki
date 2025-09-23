@@ -1,0 +1,8 @@
+## Retargeting
+It is possible to copy animations from one game and paste it into another game's motlist file. When the games have different bone naming schemes / structures, the bones need to be mapped to the target game's skeleton. Bone name mappings are defined in JSON files [here](https://github.com/kagenocookie/REE-Content-Editor/tree/master/configs/mot_retargeting).
+
+Open up the two motlist files you wish to copy from and paste to in the editor. Right clicking on a mot file in the list gives you the option to copy/paste/paste(retarget) individual motion data. Retargeting will open the retargeting window where you can select which config to use and preview the changes made to the data. Press "Confirm rename" to rename the bones. 
+
+When pasting, the motlist will only be modified after you confirm the replacement ("Confirm Replace" button). When retargeting on an already existing motion, changes are immediate.
+
+<img width="644" height="658" alt="image" src="https://github.com/user-attachments/assets/4ce9aa3a-6122-41e1-8d31-0a98fe98fd73" />
