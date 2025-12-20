@@ -2,10 +2,10 @@
 Meshes and animations can be exported to FBX/GLTF format and then opened from Blender, edited, and imported back into the game's motlist format. All import operations work from the Mesh Viewer with the intended animated mesh open (e.g. a character or whichever object's rigged mesh).
 
 ### Export
-With any supported mesh opened, expand the `Import / Export` section and press `Export`. If any animations are loaded, those can optionally get included with the exported file, but it may take a while for the mesh to be generated if a lot of animations are included.
+With any supported mesh opened, expand the `Import / Export` section and press `Export`. If any animations are loaded, those can optionally get included with the exported file, but it may take a while for the mesh to be generated if a lot of animations are included. Currently, FBX is the most reliable for exporting.
 
 ### Import
-You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "View Data", the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file.
+You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "View Data", the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file. GLB/GLTF format is least likely to cause issues on import.
 
 ## Animation Retargeting
 It is possible to copy animations from one game and paste it into another game's motlist file. When the games have different bone naming schemes / structures, the bones need to be mapped to the target game's skeleton. 
