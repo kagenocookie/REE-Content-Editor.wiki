@@ -1,7 +1,7 @@
 The engine uses a few different types of AI Navigation Maps depending on use case: Navmeshes, Waypoints and Volume Spaces.
 
 ## Navmeshes
-The main type of pathfinding navigation, used for basically every grounded creature. It's based on industry standard Recast navigation ([Recast Github](https://recastnav.com/index.html), [Alternative documentation](https://deepwiki.com/recastnavigation/recastnavigation/1-overview)) with some slightly extended features. 
+The main type of pathfinding navigation, used for basically every grounded creature that allows movement along surfaces in arbitrary directions. It's based on industry standard Recast navigation ([Recast Github](https://recastnav.com/index.html), [Alternative documentation](https://deepwiki.com/recastnavigation/recastnavigation/1-overview)) with some slightly extended features. REE Content Editor uses the .NET port [DotRecast](https://github.com/ikpil/DotRecast).
 
 The main navmesh consists of a paired set of mostly overlapping triangles and polygons, both of which are used for different parts of the pathfinding algorithm. These are not intended (and not feasible) to be edited manually through modelling applications but are generated based on map collisions and some customizable parameters to adjust the output. 
 
@@ -19,3 +19,11 @@ Collision filters list is used as a quick filter for which colliders should be t
 
 There's a "Bake" button at the bottom of this window that will trigger the navmesh generation based on the current parameters, this should usually be relatively quick. After it's done, you can see if it looks right or not, and further adjust the parameters and collider list until satisfied. Once the navmesh looks good, you can open and save the map file as you would with any other file (using the "Open Map File" button, through the navmesh edit mode menu, or the open files list).
 
+## Waypoints
+These are generally used to guide NPCs along specific paths (long distance navigation / pathfinding in open world games and for specific cutscene paths). Visual editing of these is not fully supported. 
+
+## Volume Spaces
+These are mostly only used for flying enemies. Consists of many overlapping bounding boxes. Editing is not yet fully supported.
+
+## Extra Links
+The engine supports additional extra / off-mesh links between navmeshes that can connect arbitrary meshes together (for example, jump / climb / drop off points). These are stored as additional Boundary/AABB content group nodes. Editing these is currently not fully supported through Content Editor.
