@@ -1,4 +1,4 @@
-The engine uses a few different types of AI Navigation Maps depending on use case: Navmeshes, Waypoints and Volume Spaces.
+The engine uses a few different types of AI Navigation Maps depending on use case: Navmeshes, Waypoints and Volume Spaces. In the older games, all map types have the .aimap extension and are differentiated by the map type field inside them. For newer games, they also use separate extensions (.ainvm, .aiwayp and .aivspc).
 
 ## Navmeshes
 The main type of pathfinding navigation, used for basically every grounded creature that allows movement along surfaces in arbitrary directions. It's based on industry standard Recast navigation ([Recast Github](https://recastnav.com/index.html), [Alternative documentation](https://deepwiki.com/recastnavigation/recastnavigation/1-overview)) with some slightly extended features. REE Content Editor uses the .NET port [DotRecast](https://github.com/ikpil/DotRecast).
