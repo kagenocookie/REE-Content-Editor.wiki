@@ -6,7 +6,7 @@ When the scene is active, all game objects will have an additional eye icon next
 The main 3D view can be navigated by holding down the right mouse button to rotate the camera and the WASD + QE keys to move around. Holding down shift while moving increases the movement speed.
 
 ## Editing flow
-The recommended flow for editing any big scene files is to first, create a bundle (Menu > Workspace > Active bundle > Create new...) or pick an existing one from the list if you already have any. This will simplify resource management for the user and let Content Editor handle opening modded files instead of the original ones automatically. 
+The recommended flow for editing any big scene files is to first, create a bundle (Menu > Workspace > Active bundle > Create new...) or pick an existing one from the list if you already have any. This will simplify resource management for the user and let Content Editor handle opening modded files instead of the original ones automatically. If you have an existing mod or some modded files, you can also create a bundle directly from a folder or PAK file.
 
 Whenever you want to edit any file, instead of the normal save/save as buttons you then have an additional "Save to bundle" button. This will automatically set up file paths in the bundle.json file and store the original file's natives/ path so it can be used as an easy file lookup.
 
