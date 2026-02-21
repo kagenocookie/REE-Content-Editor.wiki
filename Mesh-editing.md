@@ -6,6 +6,9 @@ The material file path is guessed based on the mesh file path, but can be manual
 
 In addition, you can preview animations ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/Animation-tools)) or overlay a .rcol file's collider shapes ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/RCOL-Request-set-colliders)).
 
+<img width="1117" height="620" alt="image" src="https://github.com/user-attachments/assets/8237d6eb-3864-4c56-9a8d-bd88755f14d8" />
+
+
 # Import/Export
 Due to having to go through intermediate formats, some data might not translate 1:1 to external tooling or to the RE Engine mesh format when imported, and there might be issues with the mesh conversion library (Assimp) where some data gets converted incorrectly. To make working with these formats easier, some points to keep in mind will be mentioned below.
 
@@ -52,7 +55,7 @@ Main and shadow meshes use a `Group_{groupIndex}` naming to mark which mesh grou
 
 Shadow meshes are prefixed with the `shadow_lod{lodIndex}_` prefix, while plain meshes are denoted with just `lod{lodIndex}_`. Anything without a lod level indicator is deemed to be part of the main mesh LOD 0. 
 
-Main, shadow and LOD meshes can overlap in some cases by reusing the exact same mesh data. Content Editor uses the vertex and triangle count for this, so if the shadow mesh lods contain the same number as the main/lod meshes, it will directly reuse the main mesh data for shadows.
+Main LOD shadow LOD meshes can overlap in some cases by reusing the exact same mesh data. Content Editor uses the vertex and triangle count for this, so if the shadow mesh lods all contain the same number as the main lod meshes, it will directly reuse the main mesh data for shadows.
 
 ### Occlusion meshes
 This is a special type of mesh used for occlusion culling (e.g. to prevent rendering of meshes that can't be seen through walls). This should generally be a very simple mesh with only the main wall polygon shapes and does not have any material data. 
