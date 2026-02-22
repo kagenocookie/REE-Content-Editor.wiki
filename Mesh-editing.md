@@ -65,6 +65,6 @@ Occlusion meshes are denoted with the `occ_` prefix in exported files and expect
 ### Bones
 Bones are exported with their original names and should work as usual. Some meshes also have some non-standard data in them, like having additional and set of weights and shape key bones, which might not behave quite like you'd expect. 
 
-Supported weights can vary across RE Engine game so you may need to keep in mind the specific game's weight limit (this can also vary within the same game depending on the chosen .mdf2, usually the material mmtr path is specially labeled in such cases).
+Supported per-vertex weight count limits can vary across RE Engine games so you may need to keep in mind the specific game's weight limit (this can also vary within the same game depending on the chosen .mdf2, usually the material mmtr path is specially labelled in such cases).
 
-Additional weights are exported with the `WEIGHT2_DUMMY_` name prefix and attached as children of the normal bone. Similarly, shape key weights are marked with the `SHAPEKEY_` name prefix. Having these behave "correctly" would require some sort of blender specific addon to be useful as far as editing them is concerned.
+Additional weights are exported with the `WEIGHT2_DUMMY_` name prefix and attached as children of the normal bone. Similarly, shape key weights are marked with the `SHAPEKEY_` name prefix. Having these behave "correctly" would require some sort of blender specific addon to be useful as far as editing them is concerned. The additional weights might need to be temporarily disabled from there.
