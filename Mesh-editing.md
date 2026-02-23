@@ -4,6 +4,8 @@ The 3D mesh viewer scene can be navigated by holding the right mouse button and 
 
 The material file path is guessed based on the mesh file path, but can be manually changed to display a different .mdf2 file instead. The viewer currently only accounts for the albedo color texture, the rest are ignored.
 
+Some meshes are split into multiple meshes (most commonly body, head, hair for playable characters) where having only one mesh showing at a time wouldn't always be sufficient. In these cases, you can use the "Mesh collections" toolbar to load in additional meshes, as well as choose a reference skeleton to use for animations. These collections can be saved and loaded to disk for easier reuse. Editing is still limited to only the main mesh.
+
 In addition, you can preview animations ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/Animation-tools)) or overlay a .rcol file's collider shapes ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/RCOL-Request-set-colliders)).
 
 <img width="1117" height="620" alt="image" src="https://github.com/user-attachments/assets/8237d6eb-3864-4c56-9a8d-bd88755f14d8" />
