@@ -29,6 +29,7 @@ There are two ways to import meshes:
 3. Adjust the import settings
 4. press "Import From File"
 5. Select your external mesh .fbx or .glb file
+
 The mesh data is then replaced and you can use the save buttons to save the imported mesh as a RE Engine compatible .mesh file.
 
 ****Import a new mesh****
