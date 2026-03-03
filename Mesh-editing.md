@@ -6,7 +6,7 @@ The material file path is guessed based on the mesh file path, but can be manual
 
 In addition, you can preview animations ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/Animation-tools)) or overlay a .rcol file's collider shapes ([more info here](https://github.com/kagenocookie/REE-Content-Editor/wiki/RCOL-Request-set-colliders)).
 
-<img height="620" alt="image" src="https://github.com/user-attachments/assets/8237d6eb-3864-4c56-9a8d-bd88755f14d8" />
+<img height="420" alt="image" src="https://github.com/user-attachments/assets/8237d6eb-3864-4c56-9a8d-bd88755f14d8" />
 
 # Mesh Collections
 Some meshes are split into multiple mesh parts (most commonly body, head, hair for playable characters) where having only one mesh showing at a time wouldn't always be sufficient for a good preview. In these cases, you can use the "Mesh collections" toolbar to load in additional meshes, as well as choose a reference skeleton to use for animations. These collections can be saved and loaded to disk for easier reuse. Editing is still limited to only the main mesh.
@@ -14,7 +14,7 @@ Some meshes are split into multiple mesh parts (most commonly body, head, hair f
 ## Multi character animations
 By default, all meshes inherit and sync the animation from the base mesh. For animations that have multiple characters (like grab animations), you might want to load both characters at once and view the animation together. In this case, you can mark a mesh in the collection as a "controller". An animation controller mesh can define its own animation instead of inheriting it from the base mesh. Then for any sub mesh parts of that second character, you swap the animation parent to that controller so they sync from that one instead of the initial mesh. That way you have two main animated mesh groups with any number of additional meshes.
 
-<img height="414" alt="image" src="https://github.com/user-attachments/assets/a54c50c6-e262-4c7b-8a91-21aebf38e95b" />
+<img height="314" alt="image" src="https://github.com/user-attachments/assets/a54c50c6-e262-4c7b-8a91-21aebf38e95b" />
 
 
 # Import/Export
