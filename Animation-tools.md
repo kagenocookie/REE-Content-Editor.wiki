@@ -1,7 +1,5 @@
 ## Animation Import / Export
-Meshes and animations can be exported to FBX/GLTF format and then opened from Blender, edited, and imported back into the game's motlist format. All import operations work from the Mesh Viewer with the intended animated mesh open (e.g. a character or whichever object's rigged mesh). 
-
-Check the [Mesh info](https://github.com/kagenocookie/REE-Content-Editor/wiki/Mesh-editing) for details in regards to opening a main mesh. This is required for most animation related operations to work.
+Meshes and animations can be exported to FBX/GLTF format and then opened from Blender, edited, and imported back into the game's motlist format. Most animation related operations **require** an active mesh to be open in the Mesh Viewer (e.g. a character or whichever object's rigged mesh). Check the [mesh info page](https://github.com/kagenocookie/REE-Content-Editor/wiki/Mesh-editing) for details in regards to opening a main mesh. 
 
 ### Export
 With any supported mesh opened, expand the `Import / Export` section and press `Export`. If any animations are loaded, those can optionally get included with the exported file, but it may take a while for the mesh to be generated if a lot of animations are included. For animations, GLB/GLTF is the most reliable format, FBX sometimes breaks some rotations. Mesh geometry is still more reliably exported via FBX.
