@@ -13,8 +13,6 @@ Some meshes are split into multiple mesh parts (most commonly body, head, hair f
 
 The mesh collections menu also lets you choose a custom skeleton file to use. This can be required for some games to properly align all the individual mesh parts in animations.
 
-Mesh collections can be saved and loaded to disk so you can bring them back quicker next time.
-
 Separate meshes of a single character sharing a skeleton can generally be exported normally, assuming the exporter doesn't fail. It's also not possible to export multiple animated characters at once, so you will always need to import and export files with only a single character loaded. 
 
 ## Multi character animations
