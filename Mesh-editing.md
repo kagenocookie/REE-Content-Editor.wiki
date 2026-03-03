@@ -11,8 +11,14 @@ In addition, you can preview animations ([more info here](https://github.com/kag
 # Mesh Collections
 Some meshes are split into multiple mesh parts (most commonly body, head, hair for playable characters) where having only one mesh showing at a time wouldn't always be sufficient for a good preview. In these cases, you can use the "Mesh collections" toolbar to load in additional meshes, as well as choose a reference skeleton to use for animations. These collections can be saved and loaded to disk for easier reuse. Editing is still limited to only the main mesh.
 
+The mesh collections menu also lets you choose a custom skeleton file to use. This can be required for some games to properly align all the individual mesh parts in animations.
+
+Mesh collections can be saved and loaded to disk so you can bring them back quicker next time.
+
+Separate meshes of a single character sharing a skeleton can generally be exported normally, assuming the exporter doesn't fail. It's also not possible to export multiple animated characters at once, so you will always need to import and export files with only a single character loaded. 
+
 ## Multi character animations
-By default, all meshes inherit and sync the animation from the base mesh. For animations that have multiple characters (like grab animations), you might want to load both characters at once and view the animation together. In this case, you can mark a mesh in the collection as a "controller". An animation controller mesh can define its own animation instead of inheriting it from the base mesh. Then for any sub mesh parts of that second character, you swap the animation parent to that controller so they sync from that one instead of the initial mesh. That way you have two main animated mesh groups with any number of additional meshes.
+Initially, all meshes inherit and sync the animation from the first active mesh. For animations that have multiple characters (like grab animations), you might want to load both characters at once and view the animation together. In this case, you can mark a mesh in the collection as a "controller". An animation controller mesh can define its own animation instead of inheriting it from the base mesh. Then for any sub mesh parts of that second character, you swap the animation parent to that controller so they sync from that one instead of the initial mesh. That way you have two main animated mesh groups with any number of additional meshes.
 
 <img height="314" alt="image" src="https://github.com/user-attachments/assets/a54c50c6-e262-4c7b-8a91-21aebf38e95b" />
 
