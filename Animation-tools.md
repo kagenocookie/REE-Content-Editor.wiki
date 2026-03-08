@@ -4,6 +4,8 @@ Meshes and animations can be exported to FBX/GLTF format and then opened from Bl
 ### Export
 With any supported mesh opened, expand the `Import / Export` section and press `Export`. If any animations are loaded, those can optionally get included with the exported file, but it may take a while for the mesh to be generated if a lot of animations are included. For animations, GLB/GLTF is the most reliable format, FBX sometimes breaks some rotations. Mesh geometry is still more reliably exported via FBX.
 
+It's recommended to just fully use .glb for animations because it's less likely to cause weird issues. If you still want to use fbx instead, make sure to manually set the frame rate to 60 fps in blender for it to play correctly. 
+
 ### Import
 You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "View Data", the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file. GLB/GLTF format is least likely to cause issues on import.
 
