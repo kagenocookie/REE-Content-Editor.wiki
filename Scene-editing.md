@@ -1,4 +1,4 @@
-After any file with 3D scenes is opened (.scn, .pfb), the Scenes menu shows up in the top left of the editor window with a list of loaded scenes. Clicking one of them will make them active in the main 3D view.
+After any file with 3D scenes is opened (.scn, .pfb), the Scenes menu shows up in the editor window toolbar with a list of loaded scenes. Clicking one of them will make them active and open the 3D Scene window.
 
 When the scene is active, all game objects will have an additional eye icon next to them on the UI that can used to toggle visibility. This is useful for decluttering the view and for locating where exactly certain game objects are.
 
