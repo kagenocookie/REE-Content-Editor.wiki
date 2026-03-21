@@ -70,6 +70,17 @@ Shadow meshes are prefixed with the `shadow_lod{lodIndex}_` prefix, while plain 
 
 Main LOD shadow LOD meshes can overlap in some cases by reusing the exact same mesh data. Content Editor uses the vertex and triangle count for this, so if the shadow mesh lods all contain the same number as the main lod meshes, it will directly reuse the main mesh data for shadows.
 
+All submeshes also get exported with their material name as a prefix after a double underscore `__`, which can optionally also be used on import to map material names instead of the assigned material slot, if the import setting for that is enabled.
+
+Full format: `{mesh_filename}_{type_lod#}_Group_{groupId}_sub{sub}__{materialName}`, and some concrete examples:
+
+- `cha0_000_lod0_Group_1_sub0__Head_mat`
+- `cha8_002_lod1_Group_3_sub6__Hand_mat`
+- `sm13_135_shadow_lod1_Group_10_sub15__Torso_00`
+- `sm13_135_occ_Group_0_sub0__NO_MATERIAL`
+
+The `mesh_filename` and `sub#` index are there to make it easier to work with mesh collections, but aren't used on import at all. Groups are also irrelevant for _occ meshes, as there can't be more than one occlusion mesh group.
+
 ### Occlusion meshes
 This is a special type of mesh used for occlusion culling (e.g. to prevent rendering of meshes that can't be seen through walls). This should generally be a very simple mesh with only the main wall polygon shapes and does not have any material data. 
 
