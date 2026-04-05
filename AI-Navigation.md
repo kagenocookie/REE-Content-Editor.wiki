@@ -7,7 +7,7 @@ The main navmesh consists of a paired set of mostly overlapping triangles and po
 
 The format also has some additional features that aren't strictly part of the default Recast implementation (expressed as additional content groups in the file), as well as custom map attributes, that are currently not yet supported and will be discarded on navmesh regeneration.
 
-In order to generate navmeshes for a map you need to have loaded all the relevant scene files into the editor and have proper colliders set up. REE Content Editor is currently limited strictly to Mesh Shape colliders (.mcol files) referenced by scenes, although this will likely get expanded in the future. Below is a screenshot of the current (as of writing this) state of how the navmesh generation process works.
+In order to generate navmeshes for a map you need to have loaded all the relevant scene files into the editor and have proper colliders set up. REE Content Editor is currently limited strictly to Mesh Shape colliders (.mcol files) referenced by scenes, although this will likely get expanded in the future. Below is a screenshot of the current state of how the navmesh generation process works.
 
 <img alt="image" src="https://github.com/user-attachments/assets/c836cee3-d56b-43e2-9385-7fb52154268f" />
 
@@ -26,4 +26,4 @@ These are generally used to guide NPCs along specific paths (long distance navig
 These are mostly only used for flying enemies. Consists of many overlapping bounding boxes. Editing is not yet fully supported.
 
 ## Extra Links
-The engine supports additional extra / off-mesh links between navmeshes that can connect arbitrary meshes together (for example, jump / climb / drop off points). These are stored as additional Boundary/AABB content group nodes. Editing these is currently not fully supported through Content Editor.
+The engine supports additional extra / off-mesh links between navmeshes that can connect arbitrary meshes together (for example, jump / climb / drop off points). These are stored as additional Boundary/AABB content group nodes. These can be moved around and will automatically regenerate the correct links for navmesh files. Adding new links is currently not yet implemented.
