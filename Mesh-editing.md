@@ -55,7 +55,9 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 - Exporting animations: prefer .glb (.fbx sometimes messes up some rotations)
 - Importing anything: prefer .glb (with .fbx, weights are sometimes messed up)
 
-Remember that you can export to .fbx, edit in blender, then export from blender as .glb and import that.
+**Make sure to select "Include All Bone Influences" when exporting rigged meshes to .glb from blender.**
+
+Also remember that you can export to .fbx, edit in blender, then export from blender as .glb and import that.
 
 ## 3ds Max recommendations
 You don't have much choice other than .fbx. For importing .fbx back into Content Editor, you will most likely need to adjust the import settings. The Import scale is important, and when importing animations, the Z-Up to Y-Up axis conversion setting will likely also be required.
