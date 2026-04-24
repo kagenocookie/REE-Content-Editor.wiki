@@ -49,6 +49,12 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 4. From the import menu, select the desired mesh version and press convert
 5. Pick a save location for the converted mesh file
 
+### Import Settings
+- Import Scale: Mainly intended for importing .fbx files with a 100 scale, best left alone for .glb/.gltf
+- Reset Root Orientation: Ignores transformation on the root bone for convenience. **Should be disabled for skeletons that have a root bone not at (0,0,0) and transformations applied within Blender**
+- Transform Z-Up -> Y-Up root axis: Transforms the root rotation for imported animations, also mainly an .fbx import feature
+- Read material names from mesh name: Instead of using the standard material assignment, use the mesh name according to the standard naming format described [here](#mesh-object-naming-scheme).
+
 ## Blender recommendations
 - Exporting static meshes: .glb works more seamlessly, but .fbx should be fine too, just remember to set the correct import scale when using .fbx
 - Exporting animated meshes (e.g. characters): .fbx (.glb omits weights past 4 weights per vertex)
