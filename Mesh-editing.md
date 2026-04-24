@@ -24,6 +24,43 @@ Initially, all meshes inherit and sync the animation from the first active mesh.
 # Import/Export
 Due to having to go through intermediate formats, some data might not translate 1:1 to external tooling or to the RE Engine mesh format when imported, and there might be issues with the mesh conversion library (Assimp) where some data gets converted incorrectly. To make working with these formats easier, some points to keep in mind will be mentioned below.
 
+**Some meshes contain additional bone markers** (WEIGHT2_DUMMY_ names), either as bones or as empty nodes. These bones are not supposed to have any weights on them and are only used as an indicator for an additional flag on the bones in the mesh file. Not having this flag present can cause subtle weight related issues with some meshes in some games. Make sure to include these when exporting back from Blender into Content Editor. 
+
+There is an option to change how these are exported - either as empty nodes or child bones. Having the setting disabled means they'll export as empty nodes so it doesn't affect weighting within blender at all. Exporting with bones makes it more convenient for re-importing since you don't need to remember to include the marker nodes. However, if you intend to do any automatic weighing, make sure the bone are marked as not deforming, otherwise they'll also get affected by the auto weighting which is not going to work as expected. Below is a blender script for automatically cleaning these up. 
+
+<details>
+<summary>Blender python script for marking bones as non-deforming</summary>
+
+```py
+import bpy
+
+PREFIX = "WEIGHT2_DUMMY_"
+
+original_mode = bpy.context.mode
+
+for obj in bpy.data.objects:
+    if obj.type == 'ARMATURE':
+        bpy.context.view_layer.objects.active = obj
+
+        bpy.ops.object.mode_set(mode='EDIT')
+        armature = obj.data
+
+        for bone in armature.edit_bones:
+            if bone.name.startswith(PREFIX):
+                bone.use_deform = False
+
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+if original_mode != 'OBJECT':
+    try:
+        bpy.ops.object.mode_set(mode=original_mode)
+    except:
+        pass
+
+print("Finished processing bones.")
+```
+</details>
+
 ### Export
 - With any valid RE .mesh active, open the Import / Export toolbar item. 
 - Some additional options are shown depending on what kind of mesh is open and whether an animation file is loaded. 
@@ -55,6 +92,10 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 - Transform Z-Up -> Y-Up root axis: Transforms the root rotation for imported animations, also mainly an .fbx import feature
 - Read material names from mesh name: Instead of using the standard material assignment, use the mesh name according to the standard naming format described [here](#mesh-object-naming-scheme).
 
+### Export Settings
+- Export Scale: Only used for .fbx export (mainly for 3DS max users), where you probably want it at 100. Scales every position up. Will not work nicely in Blender.
+- Export secondary weight marker as bones: Changes export behavior for the bone secondary weight flag, see the base "Import/Export" section for more details on this one
+
 ## Blender recommendations
 - Exporting static meshes: .glb works more seamlessly, but .fbx should be fine too, just remember to set the correct import scale when using .fbx
 - Exporting animated meshes (e.g. characters): .fbx (.glb omits weights past 4 weights per vertex)
@@ -72,7 +113,7 @@ You don't have much choice other than .fbx. For importing .fbx back into Content
 The importer will categorize and group up imported meshes based on their object name to fit the RE Engine mesh data structure. The engine supports 3 different types of mesh data: main mesh, shadow mesh, and separately, occlusion meshes. The main and shadow meshes can also have several LOD levels of varying quality.
 
 ### Main meshes
-Main and shadow meshes use a `Group_{groupIndex}` naming to mark which mesh group a mesh belongs to. Mesh group are mainly used by the game for toggling visibility of some parts of a mesh, for example to hide parts of clothing or character damage states. If the group can't be determined for a mesh, it will be put into group 0.
+Main and shadow meshes use a `Group_{groupIndex}` naming to mark which mesh group a mesh belongs to. Mesh group are mainly used by the game for toggling visibility of some parts of a mesh, for example to hide parts of clothing or character damage states. If the group can't be determined for a mesh, it will be put into group 0 on import.
 
 Shadow meshes are prefixed with the `shadow_lod{lodIndex}_` prefix, while plain meshes are denoted with just `lod{lodIndex}_`. Anything without a lod level indicator is deemed to be part of the main mesh LOD 0. 
 
