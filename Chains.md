@@ -1,4 +1,4 @@
-Chains in RE Engine are used to give physics to objects like clothing, accessories, tails, etc. The newer engine versions have two chain file formats (.chain and .chain2) but apart from some minor differences, the data and logic seems mostly the same between both.
+Chains in RE Engine are used to give physics to objects like clothing, accessories, tails, etc. The newer engine versions have two chain file formats (.chain and .chain2) but apart from some minor differences, the data and logic seems mostly the same between both. The chain2 format seems to be used primarily for clothing parts while .chain is used for hair and various scene meshes.
 
 Editing of chain files is supported by opening the main mesh that the chain will be attached to and then selecting or creating a chain file from the Chain toolbar item. Chains require separate chain specific bones to function - these bones are usually named in the format "name_00, name_01, ..., name_end" and they should all be oriented upwards.
 
