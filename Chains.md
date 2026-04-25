@@ -3,9 +3,9 @@ Chains in RE Engine are used to give physics to objects like clothing, accessori
 Editing of chain files is supported by opening the main mesh that the chain will be attached to and then selecting or creating a chain file from the Chain toolbar item. Chains require separate chain specific bones to function - these bones are usually named in the format "name_00, name_01, ..., name_end" and they should all be oriented upwards.
 
 ## Basic overview
-**Groups** are the main thing to edit. Each group represents a singular chain group each with at least two **chain nodes** (bones). The group holds some settings common between all of its nodes, and the individual nodes also have some settings to affect their physics behavior.
+**Groups** are the main thing to edit. Each group represents a singular chain group each with at least two **chain nodes** (bones). The group holds some parameters common between all of its nodes, and the individual nodes also have some parameters to affect their physics behavior.
 
-**Collisions** can be used to make the chain collide with the rest of the body instead of going through by attaching them to any of the bones.
+**Collisions** can be used to make the chain collide with the rest of the body instead of going through by attaching custom collisions to any of the bones.
 
 **Chain Links** can be used to link chain groups together so they move in unison.
 
