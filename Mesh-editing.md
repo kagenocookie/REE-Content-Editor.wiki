@@ -140,4 +140,4 @@ Bones are exported with their original names and should work as usual. Some mesh
 
 Supported per-vertex weight count limits can vary across RE Engine games so you may need to keep in mind the specific game's weight limit (this can also vary within the same game depending on the chosen .mdf2, usually the material mmtr path is specially labelled in such cases).
 
-Additional weights are exported with the `WEIGHT2_DUMMY_` name prefix and attached as children of the normal bone. Similarly, shape key weights are marked with the `SHAPEKEY_` name prefix. Having these behave "correctly" would require some sort of blender specific addon to be useful as far as editing them is concerned. The additional weights might need to be temporarily disabled from there.
+Additional bone weight flag markers are exported with the `WEIGHT2_DUMMY_` name prefix. Similarly, shape key weights are marked with the `SHAPEKEY_` name prefix. Having these behave "correctly" would require some sort of blender specific addon to be useful as far as editing them is concerned. See the "Import/Export" section for a more detailed description and practices of dealing with the dummy bones.
