@@ -23,7 +23,6 @@ Initially, all meshes inherit and sync the animation from the first active mesh.
 
 # Import/Export
 Due to having to go through intermediate formats, some data might not translate 1:1 to external tooling or to the RE Engine mesh format when imported, and there might be issues with the mesh conversion library (Assimp) where some data gets converted incorrectly. To make working with these formats easier, some points to keep in mind will be mentioned below. The default settings are set up to work in the broadest of use cases with the least amount of additional work, but they might cause issues in some cases.
-<img width="434" height="335" alt="image" src="https://github.com/user-attachments/assets/c63a4334-05bf-4ed1-8f85-2ff79890f1be" />
 
 **Some meshes contain additional bone markers** (WEIGHT2_DUMMY_ names), either as bones or as empty nodes. These bones are not supposed to have any weights on them and are only used as an indicator for an additional flag on the bones in the mesh file. Not having this flag present can cause subtle weight related issues with some meshes in some games. Make sure to include these when exporting back from Blender into Content Editor. 
 
