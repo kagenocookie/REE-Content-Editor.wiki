@@ -102,9 +102,14 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 - Exporting animations: prefer .glb (.fbx sometimes messes up some rotations)
 - Importing anything: prefer .glb (with .fbx, weights are sometimes messed up)
 
-**Make sure to select "Include All Bone Influences" when exporting rigged meshes to .glb from blender.**
+**Make sure to select "Include All Bone Influences" when exporting rigged meshes to .glb from blender.** The actual limit varies by game, Content Editor will warn you if you try to import a mesh with too many, in which case you can go back and reduce the weights using the Limit Total command + Normalize All. In some cases (e.g. eyes) it's also important to include "tangents" in the export, otherwise some meshes might look skewed ingame depending on shaders.
 
 Also remember that you can export to .fbx, edit in blender, then export from blender as .glb and import that.
+
+Example blender export settings for GLB format for optimal results:
+
+<img width="416" height="649" alt="image" src="https://github.com/user-attachments/assets/33ef4306-2092-42e7-8147-6db49498edb7" />
+
 
 ## 3ds Max recommendations
 You don't have much choice other than .fbx. For importing .fbx back into Content Editor, you will most likely need to adjust the import settings. The Import scale is important, and when importing animations, the Z-Up to Y-Up axis conversion setting will likely also be required.
