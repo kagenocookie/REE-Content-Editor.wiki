@@ -22,7 +22,8 @@ Initially, all meshes inherit and sync the animation from the first active mesh.
 
 
 # Import/Export
-Due to having to go through intermediate formats, some data might not translate 1:1 to external tooling or to the RE Engine mesh format when imported, and there might be issues with the mesh conversion library (Assimp) where some data gets converted incorrectly. To make working with these formats easier, some points to keep in mind will be mentioned below.
+Due to having to go through intermediate formats, some data might not translate 1:1 to external tooling or to the RE Engine mesh format when imported, and there might be issues with the mesh conversion library (Assimp) where some data gets converted incorrectly. To make working with these formats easier, some points to keep in mind will be mentioned below. The default settings are set up to work in the broadest of use cases with the least amount of additional work, but they might cause issues in some cases.
+<img width="434" height="335" alt="image" src="https://github.com/user-attachments/assets/c63a4334-05bf-4ed1-8f85-2ff79890f1be" />
 
 **Some meshes contain additional bone markers** (WEIGHT2_DUMMY_ names), either as bones or as empty nodes. These bones are not supposed to have any weights on them and are only used as an indicator for an additional flag on the bones in the mesh file. Not having this flag present can cause subtle weight related issues with some meshes in some games. Make sure to include these when exporting back from Blender into Content Editor. 
 
@@ -97,19 +98,25 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 - Export secondary weight marker as bones: Changes export behavior for the bone secondary weight flag, see the base "Import/Export" section for more details on this one
 
 ## Blender recommendations
-- Exporting static meshes: .glb works more seamlessly, but .fbx should be fine too, just remember to set the correct import scale when using .fbx
-- Exporting animated meshes (e.g. characters): .fbx (.glb omits weights past 4 weights per vertex)
-- Exporting animations: prefer .glb (.fbx sometimes messes up some rotations)
-- Importing anything: prefer .glb (with .fbx, weights are sometimes messed up)
+The optimal flow that generally works perfectly for all meshes:
+- Export from Content Editor as FBX (export scale = 1)
+- Open the FBX in blender (with scale set to 100)
+- If the mesh has a skeleton, use "Apply Rotation" on it, as meshes usually import with a 90 degree rotation that might not re-import correctly if the root bone is not at (0,0,0)
+- Edit whatever needs editing, then export to GLB (see export settings below, and don't forget to include the WEIGHT2_DUMMY_ nodes)
+- Import back into Content Editor (with all import checkboxes disabled and scale = 1)
 
 **Make sure to select "Include All Bone Influences" when exporting rigged meshes to .glb from blender.** The actual limit varies by game, Content Editor will warn you if you try to import a mesh with too many, in which case you can go back and reduce the weights using the Limit Total command + Normalize All. In some cases (e.g. eyes) it's also important to include "tangents" in the export, otherwise some meshes might look skewed ingame depending on shaders.
 
-Also remember that you can export to .fbx, edit in blender, then export from blender as .glb and import that.
-
-Example blender export settings for GLB format for optimal results:
+Optimal blender GLB export settings:
 
 <img width="416" height="649" alt="image" src="https://github.com/user-attachments/assets/33ef4306-2092-42e7-8147-6db49498edb7" />
+<img width="463" height="252" alt="image" src="https://github.com/user-attachments/assets/f6284ec2-a46f-4160-9f2f-553d504e5244" />
 
+General gotchas in regards to fbx/glb:
+- Exporting static meshes: .glb works more seamlessly, but .fbx should be fine too, just remember to set the correct import scale when using .fbx
+- Exporting animated meshes (e.g. characters): .fbx (.glb omits weights past 4 weights per vertex)
+- Exporting animations: prefer .glb (.fbx sometimes messes up some rotations)
+- Importing anything: prefer .glb (weights sometimes get messed up with .fbx)
 
 ## 3ds Max recommendations
 You don't have much choice other than .fbx. For importing .fbx back into Content Editor, you will most likely need to adjust the import settings. The Import scale is important, and when importing animations, the Z-Up to Y-Up axis conversion setting will likely also be required.
