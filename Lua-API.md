@@ -6,8 +6,8 @@ Available global variables and libraries:
 - Standard libraries: `bit32`, `string`, `table`
 - Additional global objects:
 - `json` (same API as REFramework: https://cursey.github.io/reframework-book/api/json.html)
-- `env` (see `ContentEditor.App/LuaApi/Modules/LuaWorkspaceWrapper.cs` for accessible methods and properties)
-- `window` (see `ContentEditor.App/LuaApi/Modules/LuaWindowWrapper.cs` for accessible methods and properties)
+- `env` (see [LuaWorkspace](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWorkspaceWrapper.cs) for accessible methods and properties)
+- `window` (see [LuaWindow](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWindowWrapper.cs) for accessible methods and properties)
 
 User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua` (based on the user data file path setting) and can be picked directly via a searchable combo box as long as they're inside that folder.
 
