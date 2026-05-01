@@ -3,7 +3,7 @@ Content Editor also supports some light scripting features with Lua integration 
 Available global variables and libraries:
 - `_G` and `_VERSION`
 - Core language methods (pairs, ipairs, pcall, ...)
-- Standard libraries: `bit32`, `string`, `table`
+- Standard libraries: `bit32`, `string`, `table`, `math`
 - Additional global objects:
 - `json` (same API as REFramework: https://cursey.github.io/reframework-book/api/json.html)
 - `env` (see [LuaWorkspace](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWorkspaceWrapper.cs) for accessible methods and properties)
