@@ -38,3 +38,9 @@ newInstance._ModelID = 200
 newInstance._PresetID = 42
 user.resource.File.Instance._Resources:Add(newInstance)
 ```
+
+Open the editor UI for a specific file
+```lua
+local file = env.files:load('natives/stm/event/resource/costumecatalog/ch0200.user.3')
+window:open_editor(file)
+```
