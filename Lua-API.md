@@ -14,3 +14,27 @@ User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua
 **Most lua actions bypass the undo system so be careful what you're doing and don't run code you're not sure about because it could be doing anything.**
 
 Keep in mind that methods usually need to be called with the `:` operator e.g. `env.files:load("path.tex")` when they aren't declared static.
+
+## Random script examples
+Find the file paths of all ui related msg files (uses same filtering as PAK Browser)
+```lua
+local files = env:find_files('**ui**.msg.*')
+print(files)
+```
+
+Find the translation of a specific translation key or guid.
+```lua
+print(env.messages:translate("CentCE_3300_0010_ch0600"))
+print(env.messages:translate_guid("05406aa7-d235-4f31-a3a9-7ee95ca76e8a"))
+```
+
+Create a new instance of a RSZ class and add it to a specific .user file.
+```lua
+local user = env.files:load('natives/stm/event/resource/costumecatalog/ch0200.user.3')
+local newInstance = env.types:create('app.TimelineEventCostumeCatalog.Unit')
+newInstance._CostumeId = "custom_preset_c123_00"
+newInstance._CostumeVariationId = "None"
+newInstance._ModelID = 200
+newInstance._PresetID = 42
+user.resource.File.Instance._Resources:Add(newInstance)
+```
