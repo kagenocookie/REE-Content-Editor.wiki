@@ -7,7 +7,7 @@ With any supported mesh opened, expand the `Import / Export` section and press `
 For blender users, it's recommended to just fully use .glb for animations because it's less likely to cause weird issues. If you still want to use fbx instead, make sure to manually set the frame rate to 60 fps in blender for it to play correctly. 
 
 ### Import
-You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "View Data", the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file. GLB/GLTF format is least likely to cause issues on import.
+You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "Open current motlist in Motlist Editor" button, the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file. GLB/GLTF format is least likely to cause issues on import.
 
 ## Animation Retargeting
 It is possible to copy animations from one game and paste it into another game's motlist file. When the games have different bone naming schemes / structures, the bones need to be mapped to the target game's skeleton. 
