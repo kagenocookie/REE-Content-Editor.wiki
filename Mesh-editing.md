@@ -100,7 +100,7 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 The optimal flow that generally works perfectly for all meshes:
 - Export from Content Editor as FBX (export scale = 1)
 - Open the FBX in blender (with scale set to 100)
-- If the mesh has a skeleton, use "Apply Rotation" on it, as meshes usually import with a 90 degree rotation that might not re-import correctly if the root bone is not at (0,0,0)
+- Use "Apply Rotation" on the armature, as meshes usually import with a 90 degree rotation that might not re-import correctly if the root bone is not at (0,0,0) or if the "Reset Root Bone Orientation" import setting is disabled
 - Edit whatever needs editing, then export to GLB (see export settings below, and don't forget to include the WEIGHT2_DUMMY_ nodes)
 - Import back into Content Editor (with all import checkboxes disabled and scale = 1)
 
