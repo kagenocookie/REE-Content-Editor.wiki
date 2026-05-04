@@ -142,7 +142,7 @@ Full format: `{mesh_filename}_{type_lod#}_Group_{groupId}_sub{sub}__{materialNam
 The `mesh_filename` and `sub#` index are there to make it easier to work with mesh collections, but aren't used on import at all. Groups are also irrelevant for _occ meshes, as there can't be more than one occlusion mesh group.
 
 ### Occlusion meshes
-This is a special type of mesh used for occlusion culling (e.g. to prevent rendering of meshes that can't be seen through walls). This should generally be a very simple mesh with only the main wall polygon shapes and does not have any material data. 
+This is a special type of mesh used for occlusion culling (e.g. to prevent rendering of meshes that can't be seen through walls for better performance). This should generally be a very simple mesh with only the main wall polygon shapes and does not have any material data. 
 
 Occlusion meshes must start with the `occ_` prefix in exported files and expect the same for import. The editor currently has no preview of these, except for checking in the Mesh Info > Raw Data section of the mesh viewer or exporting them to one of the intermediate formats and viewing from there.
 
