@@ -5,7 +5,7 @@ The main type of pathfinding navigation, used for basically every grounded creat
 
 The main navmesh consists of a paired set of mostly overlapping triangles and polygons, both of which are used for different parts of the pathfinding algorithm. These are not intended (and not feasible) to be edited manually through modelling applications but are generated based on map collisions and some customizable parameters to adjust the output. 
 
-The format also has some additional features that aren't strictly part of the default Recast implementation (expressed as additional content groups in the file), as well as custom map attributes, that are currently not yet supported and will be discarded on navmesh regeneration.
+The format also has some additional features that aren't strictly part of the default Recast implementation (expressed as additional content groups in the file), as well as custom map attributes used for game-specific area behavior markers. 
 
 In order to generate navmeshes for a map you need to have loaded all the relevant scene files into the editor and have proper colliders set up. REE Content Editor is currently limited strictly to Mesh Shape colliders (.mcol files) referenced by scenes, although this will likely get expanded in the future. Below is a screenshot of the current state of how the navmesh generation process works.
 
@@ -18,6 +18,8 @@ In order to (re-)generate the navmesh, you can use the "Bake navmesh" button, wh
 Collision filters list is used as a quick filter for which colliders should be taken into account for navmesh generation. Most scenes have several types of colliders that don't all affect movement, so this lets you easily ignore what isn't relevant. The source colliders list is then used to further tweak which colliders should be used.
 
 There's a "Bake" button at the bottom of this window that will trigger the navmesh generation based on the current parameters, this should usually be relatively quick. After it's done, you can see if it looks right or not, and further adjust the parameters and collider list until satisfied. Once the navmesh looks good, you can open and save the map file as you would with any other file (using the "Open Map File" button, through the navmesh edit mode menu, or the open files list).
+
+Any existing map attributes are reset after baking and need to be manually re-painted. This can be done through the "Attribute painting" toolbar for triangle-based AIMap files.
 
 ## Waypoints
 These are generally used to guide NPCs along specific paths (long distance navigation / pathfinding in open world games and for specific cutscene paths). Visual editing of these is not fully supported. 
