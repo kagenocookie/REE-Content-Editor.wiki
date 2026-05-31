@@ -19,7 +19,7 @@ Collision filters list is used as a quick filter for which colliders should be t
 
 There's a "Bake" button at the bottom of this window that will trigger the navmesh generation based on the current parameters, this should usually be relatively quick. After it's done, you can see if it looks right or not, and further adjust the parameters and collider list until satisfied. Once the navmesh looks good, you can open and save the map file as you would with any other file (using the "Open Map File" button, through the navmesh edit mode menu, or the open files list).
 
-Any existing map attributes are reset after baking and need to be manually re-painted. This can be done through the "Attribute painting" toolbar for triangle-based AIMap files.
+**Any existing map attributes are reset after baking** and need to be **manually** re-painted. This can be done through the "Attribute painting" toolbar for triangle-based AIMap files. Enable "Fill Mode" to make it go quicker - this will fill all neighbor triangles as long as they have the same attribute as the triangle you clicked on. To limit how far it fills you can mark just the individual edge triangles of the area you wish to fill, then fill in the rest with fill mode.
 
 ## Waypoints
 These are generally used to guide NPCs along specific paths (long distance navigation / pathfinding in open world games and for specific cutscene paths). Visual editing of these is not fully supported. 
