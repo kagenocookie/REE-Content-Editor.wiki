@@ -15,6 +15,37 @@ User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua
 
 Keep in mind that methods usually need to be called with the `:` operator e.g. `env.files:load("path.tex")` when they aren't declared static.
 
+## Macros
+
+The Macro Shelf allows users to create custom macros for their lua scripts with plenty of customization options.
+
+When creating a macro you ***must select a lua script from within the user data file path.***
+
+Give it a name and a description. The description will show up as tooltip whenever you hover over the macro. 
+The group option determines which tab the macro will slot into. You can either pick an existing group or create a new one.
+After that, choose the most relevant icon from the dropdown menu and adjust its color to your liking.
+
+The **Game Specific** checkbox determines how the macro is handled.
+When enabled, the macro will only appear for the game that is currently active.
+When disabled, the macro becomes global and will appear for every game supported by Content Editor.
+(If you want a macro to show up for only a handful of games, copy the macro json into the corresponding `[userDataPath]/lua/macros/[gameName]/` folders.)
+
+Once you've finished setting up your macro, it can be shared if packaged correctly i.e.:
+```
+\---lua
+    |   
+    \---macros
+    |   \---global
+    |   |       myCool_Global_Macro.json
+    |   |       
+    |   \---re7rt
+    |           myCool_RE7RT_Macro.json
+    |           
+    \---myScriptsFolder
+            myScript_GLOBAL.lua
+            myScript_RE7RT.lua
+```
+
 ## Random script examples
 Find the file paths of all ui related msg files (uses same filtering as PAK Browser)
 ```lua
