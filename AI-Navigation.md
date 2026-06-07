@@ -28,4 +28,4 @@ These are generally used to guide NPCs along specific paths (long distance navig
 These are mostly only used for flying enemies. Consists of many overlapping bounding boxes. Editing is not yet fully supported.
 
 ## Extra Links
-The engine supports additional extra / off-mesh links between navmeshes that can connect arbitrary meshes together (for example, jump / climb / drop off points). These are stored as additional Boundary/AABB content group nodes. These can be moved around and will automatically regenerate the correct links for navmesh files. Adding new links is currently not yet implemented.
+The engine supports additional extra / off-mesh links between navmeshes that can connect arbitrary meshes together (for example, jump / climb / drop off points). These are stored as additional Boundary/AABB content group nodes. These can be moved around and will automatically regenerate the correct links for navmesh files. Adding new links is possible by enabling the "New Boundary" scene mode from the navigation toolbar menu, then clicking on two nav mesh surface points.
