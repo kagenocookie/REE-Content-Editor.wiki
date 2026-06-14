@@ -84,7 +84,6 @@ local file = env.files:load('Animation/ch/ch53/motlist/ch53_000_com.motlist.751'
 if not file then print('ERROR: File not found') return end
 
 local motlist = file.resource.File
-local it = motlist.MotFiles:GetEnumerator()
 for i = 0, motlist.MotFiles.Count - 1 do
     local animClips = motlist.MotFiles[i]:get_BoneClips()
     local motName = motlist.MotFiles[i]:get_Name()
