@@ -15,6 +15,8 @@ User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua
 
 Keep in mind that methods usually need to be called with the `:` operator e.g. `env.files:load("path.tex")` when they aren't declared static.
 
+Most types have a `type_info` property that lists all of that type's fields and methods that can be used to find what can be accessed, and `:get_type_name()` method to get the name.
+
 ## Macros
 
 The Macro Shelf allows users to create custom macros for their lua scripts with plenty of customization options.
@@ -73,5 +75,27 @@ user.resource.File.Instance._Resources:Add(newInstance)
 Open the editor UI for a specific file
 ```lua
 local file = env.files:load('natives/stm/event/resource/costumecatalog/ch0200.user.3')
+window:open_editor(file)
+```
+
+Disable the "Translation" flag from all mot clips inside a specific motlist.
+```lua
+local file = env.files:load('Animation/ch/ch53/motlist/ch53_000_com.motlist.751')
+if not file then print('ERROR: File not found') return end
+
+local motlist = file.resource.File
+local it = motlist.MotFiles:GetEnumerator()
+for i = 0, motlist.MotFiles.Count - 1 do
+    local animClips = motlist.MotFiles[i]:get_BoneClips()
+    local motName = motlist.MotFiles[i]:get_Name()
+    for k = 0, animClips.Count - 1 do
+        local clip = animClips[k]
+        if bit32.band(clip.ClipHeader.trackFlags, 1) == 1 then
+            clip.ClipHeader.trackFlags = clip.ClipHeader.trackFlags - 1;
+            print(motName, 'Removed translation from bone', clip.ClipHeader.boneName)
+        end
+    end
+end
+file.modified = true
 window:open_editor(file)
 ```
