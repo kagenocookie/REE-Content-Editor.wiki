@@ -85,8 +85,8 @@ if not file then print('ERROR: File not found') return end
 
 local motlist = file.resource.File
 for i = 0, motlist.MotFiles.Count - 1 do
-    local animClips = motlist.MotFiles[i]:get_BoneClips()
-    local motName = motlist.MotFiles[i]:get_Name()
+    local animClips = motlist.MotFiles[i].BoneClips
+    local motName = motlist.MotFiles[i].Name
     for k = 0, animClips.Count - 1 do
         local clip = animClips[k]
         if bit32.band(clip.ClipHeader.trackFlags, 1) == 1 then
