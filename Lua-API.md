@@ -15,7 +15,7 @@ User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua
 
 Keep in mind that methods usually need to be called with the `:` operator e.g. `env.files:load("path.tex")` when they aren't declared static.
 
-Most types have a `type_info` property that lists all of that type's fields and methods that can be used to find what can be accessed, and `:get_type_name()` method to get the name. You can also auto generate lua type definition files anytime using the `Edit > Dump editor Lua types` menu item and point your code editor to it as a workspace (see the [.luarc.json](https://github.com/kagenocookie/REE-Content-Editor/blob/master/docs/scripts/.luarc.json) file for an example).
+Most types have a `type_info` property that lists all of that type's fields and methods that can be used to find what can be accessed, and `:get_type_name()` method to get the name. You can also auto generate lua type definition files anytime using the `Edit > Dump editor Lua types` menu item and point your code editor to it as a workspace library (see the [.luarc.json](https://github.com/kagenocookie/REE-Content-Editor/blob/master/docs/scripts/.luarc.json) file for an example).
 
 ## Macros
 
