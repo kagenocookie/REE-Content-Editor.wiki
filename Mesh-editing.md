@@ -106,6 +106,8 @@ The optimal flow that generally works perfectly for all meshes:
 
 **Make sure to select "Include All Bone Influences" when exporting rigged meshes to .glb from blender.** The actual limit varies by game, Content Editor will warn you if you try to import a mesh with too many, in which case you can go back and reduce the weights using the Limit Total command + Normalize All. In some cases (e.g. eyes) it's also important to include "tangents" in the export, otherwise some meshes might look skewed ingame depending on shaders.
 
+**Starting with v0.7.11**, you can import your .blend files directly and Content Editor will automatically use the recommended Blender to GLB export parameters. Meshes can be additionally filtered through the import settings.
+
 Optimal blender GLB export settings:
 
 <img width="416" height="649" alt="image" src="https://github.com/user-attachments/assets/33ef4306-2092-42e7-8147-6db49498edb7" />
