@@ -1,3 +1,5 @@
+Some suggestions for fixing frequent issues. Check the other wiki pages for issues and suggestions regarding specific file types.
+
 ### I get an error when opening a .scn (or .pfb, .user) file
 - If the game was very recently updated, RSZ related resource might not have been updated yet. You can try running "Edit" > "Check for Updated Game Data Cache" to force a redownload in case any of the resources have already been updated and then restarting the editor.
 - If you're opening an old file, it might no longer work with the current resources - in that case, you will have to find an older version of the RSZ json that is still compatible with your file. 
@@ -17,4 +19,4 @@ If you hover over the path input bar in the PAK Browser, it will show you the av
 If attempting to open the file shows an error message, then no. EFX files have game specific data structures that need to be manually resolved which takes a lot of time. Expect it to take a while for new games to be supported.
 
 ### My mesh's textures aren't working ingame!
-https://github.com/Havens-Night/REEngine-Modding-Documentation/wiki/Troubleshooting#checkerboard
+Most likely a mismatch between the .mesh and the .mdf2 - see https://github.com/Havens-Night/REEngine-Modding-Documentation/wiki/Troubleshooting#checkerboard
