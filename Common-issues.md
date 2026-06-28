@@ -19,6 +19,8 @@ If that fails, you can try manually generating the list file through Edit > Data
 
 If you hover over the path input bar in the PAK Browser, it will show you the available file filtering rules to find all files matching a pattern. If you're looking for a specific file type, `**.mdf2.*` will find you all known .mdf2 files.
 
+If you know any related files you can try using the Windows > File Search window to find related objects. Search type "By Field" + field type "resource" lets you search by resource file paths. If you know a message text / motion name / other, you can also use the other file format specific search tabs.
+
 ### Are (game name) EFX files supported?
 If attempting to open the file shows an error message, then no. EFX files have game specific data structures that need to be manually resolved which takes a lot of time. Expect it to take a while for new games to be supported.
 
