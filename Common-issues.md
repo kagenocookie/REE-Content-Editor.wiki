@@ -5,8 +5,9 @@ Some suggestions for fixing frequent issues. Check the other wiki pages for issu
 - If you're opening an old file, it might no longer work with the current resources - in that case, you will have to find an older version of the RSZ json that is still compatible with your file. 
 - If this is a freshly extracted file, you may have extracted an old version. Instead try opening it directly from the PAK browser, which will always open the latest version of a file.
 
-### The workspace (list file, RSZ file) never finishes loading on launch
-In very rare cases, the initial resource setup sometimes fails for unknown reasons. Deleting the `%appdata%/REE-Lib` folder might fix that by forcing a full reload of all resources.
+### The workspace (list file, RSZ file) never finishes loading on launch or prints an error
+- If you have a custom RSZ file specified in the game settings, it might have errors in it that make it impossible to load. Try clearing the setting, then run "Edit" > "Check for Updated Game Data Cache" and restart the editor.
+- In very rare cases, the initial resource setup sometimes fails for unknown reasons. Deleting the `%appdata%/REE-Lib` folder might fix that by forcing a full reload of all resources.
 
 ### Files are missing in the PAK Browser
 
