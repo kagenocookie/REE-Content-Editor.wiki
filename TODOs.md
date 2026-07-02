@@ -37,7 +37,7 @@
     - PAK file compression settings
     - basic collider shapes in toolbar
     - RSZ object / game object / component templates
-    - rsz copy/paste customization configs (e.g. randomize), show some sort of UI or auto-edit values where appropriate
+    - rsz copy/paste customization configs via the yaml conigs (e.g. randomize guids), show some sort of UI or auto-edit values where appropriate
         - RE4: `classes: app.Context: clone: ID: randomize`
         - RE9: item StaticInstanceIds ?
     - add a "get all active files (including bundle)" method (specifically for the MessageManager so it can fetch custom names)
