@@ -42,6 +42,7 @@
         - RE9: item StaticInstanceIds ?
     - add a "get all active files (including bundle)" method (specifically for the MessageManager so it can fetch custom names)
 - file support
+    - gpuc 3D mesh preview, figure out editing
     - jcns re9__ch0100_45_01.jcns.35
     - rmesh
 - bundles
