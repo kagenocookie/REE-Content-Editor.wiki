@@ -88,7 +88,7 @@
     - edit mode: terrain / height fields
 - motlist
     - behavior clip filtering
-    - add automatic optimized compression choice for imported anims
+    - add automatic optimized compression choice for imported anims (should be doable based on the values calculated in `Motfile.RecomputeDenormalizationParams`)
     - clip trimming (expand the `Paste (Customize)` and add a start/end option there?)
     - mottree node graph
     - figure out what the motion "switch" does (~ .motlist.85)
