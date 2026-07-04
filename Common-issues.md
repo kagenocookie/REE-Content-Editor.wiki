@@ -26,3 +26,18 @@ If attempting to open the file shows an error message, then no. EFX files have g
 
 ### My mesh's textures aren't working ingame!
 Most likely a mismatch between the .mesh and the .mdf2 - see https://github.com/Havens-Night/REEngine-Modding-Documentation/wiki/Troubleshooting#checkerboard
+
+### Opening a mesh file gives the message "Could not resolve streaming buffer for streaming mesh file"
+You probably have an extracted mesh file but it's not following the expected folder structure. I recommend just opening file from the pak browser directly instead of unpacking all files, but if you still insist:
+
+Don't open the streaming mesh directly, open the normal mesh file, but the streaming mesh needs to also be found in a matching path if you're trying to load from loose files
+
+in other words, you need to have both the files unpacked:
+
+`/mods/re9/chunks/natives/stm/character/ch/ch02/0200/01/00/ch0200_01_00.mesh.250925211`
+
+`/mods/re9/chunks/natives/stm/streaming/character/ch/ch02/0200/01/00/ch0200_01_00.mesh.250925211`
+
+Reasoning: these aren't two meshes, this is one mesh split in two files with the most important LOD0 data being put in the streaming part. You can't open one without the other.
+
+
