@@ -86,6 +86,7 @@
     - singular gizmo types (pos/rot/scale/free)
     - find references to an object or scene file (finds all hierarchy references)
     - edit mode: terrain / height fields
+    - support instantiating a prefab inside a game object (based on prefab path), including "revert to prefab" and "find prefab changes" options
 - motlist
     - behavior clip filtering
     - add automatic optimized compression choice for imported anims (should be doable based on the values calculated in `Motfile.RecomputeDenormalizationParams`)
