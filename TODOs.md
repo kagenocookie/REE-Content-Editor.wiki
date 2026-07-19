@@ -101,7 +101,6 @@
 - pak browser
     - file format picker for filtering (and/or grouping up commonly related formats?)
     - support opening pak browser from unpacked folder instead of paks
-    - unpack (keep folder hierarchy)
     - reuse previous window from PAK browser when opening new files
 - niche
     - RE4 tiling terrain shader
