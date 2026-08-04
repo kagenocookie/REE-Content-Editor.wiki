@@ -45,6 +45,7 @@
     - gpuc 3D mesh preview, figure out editing
     - jcns re9__ch0100_45_01.jcns.35
     - rmesh
+    - mdf2 diff handler (mainly for upgrading with game updates)
 - bundles
     - load bundles directly from arbitrary paths
         - store such paths as "name###bundle_path" both for parsing and for imgui display (and tooltip for full path in case there's dupes in the UI)
