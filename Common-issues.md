@@ -13,7 +13,7 @@ Some suggestions for fixing frequent issues. Check the other wiki pages for issu
 
 The list file may be out of date, especially if the game just recently updated. You can try running "Edit" > "Check for Updated Game Data Cache" to force a redownload in case the list file has already been updated and then restarting the editor.
 
-If that fails, you can try manually generating the list file through Edit > Data Generation > Generate List File, and then configure it as the custom list file within the game specific settings. If the file you're looking for is still not found, it might just not exist.
+If that fails, you can try manually generating the list file through Edit > Data Generation > Generate List File, and then configure it as the custom list file within the game specific settings. If you or someone else already made an updated list file, you can jut point the editor to that downloaded file directly. If the file you're looking for is still not found, it might just not exist or you're not looking at the right place.
 
 ### I can't find X within the PAK Browser
 
