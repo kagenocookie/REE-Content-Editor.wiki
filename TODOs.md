@@ -109,6 +109,7 @@
     - support multi-image textures
     - auto generate non-streaming tex counterpart on publish (grab mip2+)
     - allow moving tex viewer instead of pan when clicking on non-image area, or add a dead zone?
+    - support NRRx to NRMR conversion
     - native linux GPU support for BC6/7 (if possible?)
     - save .uvs patterns to individual images
 - other
