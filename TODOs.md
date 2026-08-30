@@ -100,7 +100,6 @@
 - mesh viewer/mdf2:
     - add warning for different weight limits (RE4 4 vs 8 weight mmtrs)
 - pak browser
-    - file format picker for filtering (and/or grouping up commonly related formats?)
     - support opening pak browser from unpacked folder instead of paks
     - reuse previous window from PAK browser when opening new files
 - niche
