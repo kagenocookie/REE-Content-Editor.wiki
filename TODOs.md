@@ -14,7 +14,7 @@
 
 **1.0 release target features**
 - major features
-    - graphics overhaul (PBR, maybe vulkan)
+    - graphics overhaul (PBR, maybe Vulkan, maybe DirectX+DKVK)
     - "full" navmesh support
     - make every piece of app UI translatable
 - very wanted
