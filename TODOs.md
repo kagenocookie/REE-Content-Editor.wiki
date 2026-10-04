@@ -145,19 +145,9 @@
     - re9 app.Enumeration injector
 
 **Entity features**
-- support creating new entities that have string IDs (RE9)
-- checkbox to auto-update other language translations (e.g. edited English into all other languages)
-    - maybe include auto MTL translation option as well
-- enum modifications (interop with REE-Enum-Injector)
-    - custom new enum entries - only through entities?
-    - note: multiple different entities can affect the same enum (dd2 app.CharacterID - ch2 monster, ch3 npc, ch1 pawns)
-- finish up DD2 item support
-    - enum injector integration (done)
-    - ingame integration - may need to add bundle "entities" support for icons
-        - I'm thinking splitting bundles into editor-time (normal bundles) and "light runtime bundle.json" for ingame stuff a.k.a. DD2CE
-- enum injection reqs for dd2 armor style data:
-    - override GetValues() and GetNames() via c++ (the dictionaries are initialized in ItemManager.initPartsInfo via substring hacks)
-        - we can manually call initPartsInfo() later and the dicts seem to update based on c++ injected enums (basically what the method does is for all the style dicts, TrimExcess() and then populate with Enum.GetNames() + Eum.GetValues())
+- "sequential-id-catalog" resource type support (DD2 `app.GUITextureLoaderDefine.EditHeadTextureID` inside chara edit data catalog for GUI images)
+- "id-from-linked-user-file" resource type support (RE9 `gameassets/weapon/catalog/weaponparamcataloguserdata.user`, `gameassets/character/characterprefab/cp_a1/cp_a100/userdata/cp_a100montagepresetdata.user`)
+- "catalog-scn" resource type support (DD2 `AppSystem/Scene/Quest.scn`)
 
 **Far down the line**
 - graphics optimizations
