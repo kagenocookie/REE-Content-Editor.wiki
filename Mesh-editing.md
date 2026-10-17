@@ -28,34 +28,53 @@ Due to having to go through intermediate formats, some data might not translate 
 
 There is an option to change how these are exported - either as empty nodes or child bones. Having the setting disabled means they'll export as empty nodes so it doesn't affect weighting within blender at all. Exporting with bones makes it more convenient for re-importing since you don't need to remember to include the marker nodes. However, if you intend to do any automatic weighting, make sure the bone are marked as not deforming, otherwise they'll also get affected by the auto weighting which is not going to work as expected. Below is a blender script for automatically cleaning these up. 
 
+Some games also contain two sets of weights, one for the main animation and one for additional shape deformations for customization (marked with SHAPEKEY_ prefix). As normal mesh formats don't have such a concept, exported meshes will have both of those active at the same time and all the bones marked as deforming. Use `mode = "shapekey"` in the below script to deactivate those.
+
 <details>
 <summary>Blender python script for marking bones as non-deforming</summary>
 
 ```py
 import bpy
 
-PREFIX = "WEIGHT2_DUMMY_"
+mode = "normal" # enable normal bones only
+# mode = "shapekey" # enable shape bones only
+# mode = "all" # enable normal bones AND shape bones
 
-original_mode = bpy.context.mode
+def deforming_by_prefix(prefixes: list[str], deforming: bool, invert: bool):
+    original_mode = bpy.context.mode
 
-for obj in bpy.data.objects:
-    if obj.type == 'ARMATURE':
-        bpy.context.view_layer.objects.active = obj
+    for obj in bpy.data.objects:
+        if obj.type == 'ARMATURE':
+            bpy.context.view_layer.objects.active = obj
 
-        bpy.ops.object.mode_set(mode='EDIT')
-        armature = obj.data
+            bpy.ops.object.mode_set(mode='EDIT')
+            armature = obj.data
 
-        for bone in armature.edit_bones:
-            if bone.name.startswith(PREFIX):
-                bone.use_deform = False
+            for bone in armature.edit_bones:
+                if any(bone.name.startswith(x) for x in prefixes) != invert:
+                    bone.use_deform = deforming
 
-        bpy.ops.object.mode_set(mode='OBJECT')
+            bpy.ops.object.mode_set(mode='OBJECT')
 
-if original_mode != 'OBJECT':
-    try:
-        bpy.ops.object.mode_set(mode=original_mode)
-    except:
-        pass
+    if original_mode != 'OBJECT':
+        try:
+            bpy.ops.object.mode_set(mode=original_mode)
+        except:
+            pass
+
+if mode == "normal":
+    deforming_by_prefix({'WEIGHT2_DUMMY_', 'SHAPEKEY_'}, False, False)
+    deforming_by_prefix({'WEIGHT2_DUMMY_', 'SHAPEKEY_'}, True, True)
+elif mode == "shapekey":
+    deforming_by_prefix({'WEIGHT2_DUMMY_'}, False, False)
+    deforming_by_prefix({'SHAPEKEY_'}, True, False)
+    deforming_by_prefix({'WEIGHT2_DUMMY_', 'SHAPEKEY_'}, False, True)
+elif mode == "all":
+    deforming_by_prefix({'WEIGHT2_DUMMY_'}, False, False)
+    deforming_by_prefix({'SHAPEKEY_'}, True, False)
+    deforming_by_prefix({'WEIGHT2_DUMMY_', 'SHAPEKEY_'}, True, True)
+else:
+    print('Unknown mode', mode)
 
 print("Finished processing bones.")
 ```
