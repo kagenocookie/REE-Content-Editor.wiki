@@ -47,6 +47,8 @@
     - rmesh
     - mdf2 diff handler (mainly for upgrading with game updates)
 - bundles
+    - add an "unapplied changes" note/warning for when bundle load order is changed or enabled/disabled
+        - maybe include a "sourceBundleOrder" property in the patch metadata.json so it's still consistent after restarts
     - load bundles directly from arbitrary paths
         - store such paths as "name###bundle_path" both for parsing and for imgui display (and tooltip for full path in case there's dupes in the UI)
     - bundle mod file overview
