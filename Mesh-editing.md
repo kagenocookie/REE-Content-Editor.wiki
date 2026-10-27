@@ -116,7 +116,7 @@ The mesh data is then replaced and you can use the save buttons to save the impo
 - Export secondary weight marker as bones: Changes export behavior for the bone secondary weight flag, see the base "Import/Export" section for more details on this one
 
 ## Blender recommendations
-**Starting with Content Editor v0.8.0, a new "experimental" GLTF exporter is available.** This should resolve all known issues and work for a full round trip between blender and back, with no FBX in-between. Prefer using this unless you encounter issues (please report those). This will become the default mesh loader in the future. 
+**Starting with Content Editor v0.8.0, a new "experimental" GLTF exporter is available.** This should resolve all known issues and work for a full round trip between blender and back, with no FBX in-between. Prefer using this unless you encounter issues (please report those). In case of issues with GLB/GLTF, you can disable the experimental GLTF exporter in the import/export settings until the issue is fixed and see if that works (but keep in mind the known assimp gltf export limitations like max 4 weights per vertex, the experimental loader exists to get around this).
 
 The optimal flow that generally works perfectly for all meshes:
 - Export from Content Editor as FBX (export scale = 1)
